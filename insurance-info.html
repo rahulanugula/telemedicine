@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insurance Information</title>
+    <link rel="stylesheet" href="insurance-info.css">
+</head>
+<body>
+    <div class="insurance-container">
+        <h1>Insurance Details</h1>
+
+        <!-- Insurance Registration -->
+        <section id="insurance-registration">
+            <h2>Insurance Plan Registration</h2>
+            <form action="#">
+                <label for="insurance-provider">Insurance Provider:</label>
+                <input type="text" id="insurance-provider" name="insurance-provider" placeholder="Enter Insurance Provider" required>
+
+                <label for="policy-number">Policy Number:</label>
+                <input type="text" id="policy-number" name="policy-number" placeholder="Enter Policy Number" required>
+
+                <label for="group-number">Group Number:</label>
+                <input type="text" id="group-number" name="group-number" placeholder="Enter Group Number" required>
+
+                <label for="insurance-card">Upload Insurance Card:</label>
+                <input type="file" id="insurance-card" name="insurance-card" required>
+
+                <button type="submit">Submit Insurance Info</button>
+            </form>
+        </section>
+
+        <!-- Insurance Coverage Details -->
+        <section id="insurance-coverage">
+            <h1>Insurance Coverage Details</h1>
+<p>Covered Services: Teleconsultation, Prescription Services, Medical Tests</p>
+<p>Co-Pay: 20 lakh per consultation</p>
+<p>Deductible: 200 lakh annually</p>
+
+<h2>Submit a Claim</h2>
+<form id="submit-claim-form">
+    <label for="insuranceId">Insurance ID:</label>
+    <input type="text" id="insuranceId" name="insuranceId" required />
+
+    <label for="claimId">Claim ID:</label>
+    <input type="text" id="claimId" name="claimId" required />
+
+    <button type="submit">Submit Claim</button>
+</form>
+
+<h2>Track Claim Status</h2>
+<form id="track-claim-form">
+    <label for="insuranceIdTrack">Insurance ID:</label>
+    <input type="text" id="insuranceIdTrack" name="insuranceId" required />
+
+    <label for="claimIdTrack">Claim ID:</label>
+    <input type="text" id="claimIdTrack" name="claimId" required />
+
+    <button type="submit">Track Claim</button>
+</form>
+
+<h2>Previous Claims</h2>
+<form id="previous-claims-form">
+    <label for="insuranceIdPrev">Insurance ID:</label>
+    <input type="text" id="insuranceIdPrev" name="insuranceId" required />
+
+    <button type="submit">Get Previous Claims</button>
+</form>
+
+<div id="response"></div>
+<script>
+    // Submit a claim
+    document.getElementById('submit-claim-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const insuranceId = document.getElementById('insuranceId').value;
+        const claimId = document.getElementById('claimId').value;
+
+        try {
+            const response = await fetch('/api/submit-claim', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ insuranceId, claimId }),
+            });
+
+            const data = await response.json();
+            document.getElementById('response').textContent = `Response: ${JSON.stringify(data)}`;
+        } catch (error) {
+            console.error('Error submitting claim:', error);
+            document.getElementById('response').textContent = 'Error submitting claim.';
+        }
+    });
+
+    // Track claim status
+    document.getElementById('track-claim-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const insuranceId = document.getElementById('insuranceIdTrack').value;
+        const claimId = document.getElementById('claimIdTrack').value;
+
+        try {
+            const response = await fetch(`/api/track-claim/${insuranceId}/${claimId}`);
+            const data = await response.json();
+            document.getElementById('response').textContent = `Response: ${JSON.stringify(data)}`;
+        } catch (error) {
+            console.error('Error tracking claim:', error);
+            document.getElementById('response').textContent = 'Error tracking claim.';
+        }
+    });
+
+    // Get previous claims
+    document.getElementById('previous-claims-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const insuranceId = document.getElementById('insuranceIdPrev').value;
+
+        try {
+            const response = await fetch(`/api/previous-claims/${insuranceId}`);
+            const data = await response.json();
+            document.getElementById('response').textContent = `Response: ${JSON.stringify(data)}`;
+        } catch (error) {
+            console.error('Error retrieving previous claims:', error);
+            document.getElementById('response').textContent = 'Error retrieving previous claims.';
+        }
+    });
+</script>
+</body>
+</html>

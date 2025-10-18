@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard - Telemedicine</title>
+    <link rel="stylesheet" href="doctor-info.css">
+  
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2>Doctor's Dashboard</h2>
+            <ul>
+                <li><a href="#appointments">Appointments</a></li>
+                <li><a href="#chat">Patient Communication</a></li>
+                <li><a href="#prescriptions">Prescriptions</a></li>
+                <li><a href="#patient-records">Patient Records</a></li>
+                <li><a href="#billing">Payments & Billing</a></li>
+                <li><a href="#settings">Settings & Profile</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Appointment Management -->
+            <section id="appointments">
+                <h3>Appointments</h3>
+                <div class="appointments-list">
+                    <div class="appointment-card">
+                        <h4>Patient: Dani</h4>
+                        <p>Specialization: Cardiology</p>
+                        <p>Date: 12th Dec, 2024</p>
+                        <button class="btn accept">Accept</button>
+                        <button class="btn decline">Decline</button>
+                    </div>
+                    <div class="appointment-card">
+                        <h4>Patient: Saidulu</h4>
+                        <p>Specialization: Pediatrics</p>
+                        <p>Date: 15th Dec, 2024</p>
+                        <button class="btn accept">Accept</button>
+                        <button class="btn decline">Decline</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Patient Communication (Chat) -->
+            <section id="chat">
+                <h3>Patient Communication</h3>
+                <div class="chat-window">
+                    <div class="chat-header">
+                        <h4>Chat with Patient: Saidulu</h4>
+                    </div>
+                    <div class="chat-messages">
+                        <div class="message patient">
+                            <p><strong>Saidulu:</strong> What are the symptoms of heart disease?</p>
+                        </div>
+                        <div class="message doctor">
+                            <p><strong>Dr. Sridhar Kumar:</strong> Symptoms include chest pain, shortness of breath...</p>
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" placeholder="Type a message...">
+                        <button class="btn send">Send</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Prescription Management -->
+            <section id="prescriptions">
+                <h3>Prescriptions</h3>
+                <div class="prescription-card">
+                    <h4>Prescription for Patient: John Doe</h4>
+                    <p>Diagnosis: Hypertension</p>
+                    <p>Medication: Amlodipine 5mg</p>
+                    <button onclick="editPrescription()">Edit Prescription</button>
+                    <button onclick="sendPrescription()">Send Prescription</button>
+                </div>
+            </section>
+
+            <!-- Billing -->
+            <section id="billing">
+                <h3>Payments & Billing</h3>
+                <p>Total Amount: $150</p>
+                <button class="btn">View Invoices</button>
+            </section>
+
+            <!-- Settings -->
+            <section id="settings">
+                <h3>Settings & Profile</h3>
+                <p>Specialization: Cardiologist</p>
+                <p>Experience: 15 years</p>
+                <button class="btn">Edit Profile</button>
+            </section>
+        </div>
+    </div>
+    <script>
+        // Dynamic Appointments Rendering
+        const appointments = [
+            { patient: 'Dani', specialization: 'Cardiology', date: '12th Dec, 2024' },
+            { patient: 'Saidulu', specialization: 'Pediatrics', date: '15th Dec, 2024' },
+        ];
+
+        const renderAppointments = () => {
+            const appointmentsContainer = document.getElementById('appointments');
+            appointmentsContainer.innerHTML = '';
+
+            appointments.forEach((appointment, index) => {
+                const appointmentDiv = document.createElement('div');
+                appointmentDiv.innerHTML = `
+                    <p><b>Patient:</b> ${appointment.patient}</p>
+                    <p><b>Specialization:</b> ${appointment.specialization}</p>
+                    <p><b>Date:</b> ${appointment.date}</p>
+                    <button onclick="acceptAppointment(${index})">Accept</button>
+                    <button onclick="declineAppointment(${index})">Decline</button>
+                    <hr />
+                `;
+                appointmentsContainer.appendChild(appointmentDiv);
+            });
+        };
+
+        const acceptAppointment = (index) => {
+            alert(`Accepted appointment for ${appointments[index].patient}`);
+        };
+
+        const declineAppointment = (index) => {
+            alert(`Declined appointment for ${appointments[index].patient}`);
+        };
+
+        // Patient Communication
+        const sendMessage = () => {
+            const chatInput = document.getElementById('chat-input');
+            const chatMessages = document.getElementById('chat-messages');
+
+            if (chatInput.value.trim() === '') {
+                alert('Please enter a message!');
+                return;
+            }
+
+            const newMessage = document.createElement('p');
+            newMessage.innerHTML = `<b>Dr. Sridhar Kumar:</b> ${chatInput.value}`;
+            chatMessages.appendChild(newMessage);
+
+            chatInput.value = '';
+        };
+
+        // Prescription Handlers
+        const editPrescription = () => {
+            alert('Edit prescription functionality triggered.');
+        };
+
+        const sendPrescription = () => {
+            alert('Prescription sent successfully.');
+        };
+
+        // Payments & Billing
+        const viewInvoices = () => {
+            alert('Viewing invoices...');
+        };
+
+        // Settings & Profile
+        const editProfile = () => {
+            alert('Edit profile functionality triggered.');
+        };
+
+        // Initial Render
+        renderAppointments();
+    </script>
+</body>
+</html>

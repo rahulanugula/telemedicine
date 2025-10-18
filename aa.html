@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Med-Connect Dashboard</title>
+  <link rel="stylesheet" href="a1.css">
+</head>
+<body>
+  <header>
+    <h1>Med-Connect Dashboard</h1>
+    <nav>
+      <button onclick="showSection('asha')">ASHA Dashboard</button>
+      <button onclick="showSection('admin')">Admin Dashboard</button>
+    </nav>
+  </header>
+
+  <!-- ASHA Worker Section -->
+  <section id="asha" class="active">
+    <h2>ASHA Worker - Patient Registration</h2>
+    <form id="patientForm">
+      <input type="text" id="patientName" placeholder="Patient Name" required>
+      <input type="number" id="patientAge" placeholder="Age" required>
+      <input type="text" id="village" placeholder="Village Name" required>
+      <input type="number" id="bp" placeholder="Blood Pressure (BP)">
+      <input type="number" id="sugar" placeholder="Sugar Level">
+      <input type="number" id="weight" placeholder="Weight (kg)">
+      <button type="submit">Register Patient</button>
+    </form>
+
+    <h3>Registered Patients (Offline)</h3>
+    <ul id="patientList"></ul>
+
+    <button onclick="syncData()">Sync with Server</button>
+  </section>
+
+  <!-- Admin Dashboard Section -->
+  <section id="admin">
+    <h2>Admin Dashboard</h2>
+    <div class="stats">
+      <p>Total Patients Registered: <span id="totalPatients">0</span></p>
+      <p>Unsynced Records: <span id="unsyncedRecords">0</span></p>
+      <p>Doctor Availability: <span id="doctorAvailability">Checking...</span></p>
+    </div>
+    <button onclick="generateReport()">Generate Report</button>
+    <pre id="reportOutput"></pre>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

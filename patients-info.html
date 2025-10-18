@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard - Telemedicine</title>
+    <link rel="stylesheet" href="patients-info.css">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 sidebar">
+                <h2>Patient Dashboard</h2>
+                <ul>
+                    <li><a href="#appointments">Appointments</a></li>
+                    <li><a href="#communication">Patient Communication</a></li>
+                    <li><a href="#prescriptions">Prescriptions</a></li>
+                    <li><a href="#billing">Billing & Payments</a></li>
+                    <li><a href="#settings">Settings & Profile</a></li>
+                </ul>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-9 main-content">
+                <!-- Appointments Section -->
+                <section id="appointments" class="section">
+                    <h3>Appointments</h3>
+                    <div class="card">
+                        <p><strong>Doctor:</strong> Dr. Smith</p>
+                        <p><strong>Specialization:</strong> Cardiology</p>
+                        <p><strong>Date:</strong> 10th Dec, 2024</p>
+                        <button class="btn btn-accept">Accept</button>
+                        <button class="btn btn-decline">Decline</button>
+                    </div>
+                </section>
+
+                <!-- Communication Section -->
+                <section id="communication" class="section">
+                    <h3>Patient Communication</h3>
+                    <div class="chat">
+                        <p><strong>Dr. Smith:</strong> How are you feeling today?</p>
+                        <textarea placeholder="Type your message..."></textarea>
+                        <button>Send</button>
+                    </div>
+                </section>
+                
+                <h1>Patient Video Consultation</h1>
+                <video id="localVideo" autoplay playsinline muted></video>
+                <video id="remoteVideo" autoplay playsinline></video>
+                <br />
+                <button id="startCall">Start Call</button>
+                <button id="endCall">End Call</button>
+                <script src="/socket.io/socket.io.js"></script>
+                <script src="script.js"></script>
+
+                <!-- Prescriptions Section -->
+                <section id="prescriptions" class="section">
+                    <h3>Prescriptions</h3>
+                    <div class="card">
+                        <p><strong>Prescription:</strong> Blood Pressure Medication</p>
+                        <p><strong>Details:</strong> Amlodipine 5mg</p>
+                        <button class="btn btn-primary">Download Prescription</button>
+                    </div>
+                </section>
+
+                <!-- Billing Section -->
+                <section id="billing" class="section">
+                    <h3>Billing & Payments</h3>
+                    <div class="card">
+                        <p><strong>Last Payment:</strong> $50 for Dr. Smith</p>
+                        <button class="btn btn-primary">View Payment History</button>
+                    </div>
+                </section>
+                <!-- Settings & Privacy Section -->
+                <div class="section" id="settings-section">
+                    <h2>Settings & Privacy</h2>
+                    <button onclick="editProfile()">Edit Profile</button>
+                    <button onclick="changePassword()">Change Password</button>
+                    <button onclick="manageNotifications()">Manage Notification Preferences</button>
+                    <button onclick="privacySettings()">Privacy Settings</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Appointments Handlers
+        const acceptAppointment = () => {
+            alert('Appointment Accepted for Dr. Smith');
+        };
+
+        const declineAppointment = () => {
+            alert('Appointment Declined for Dr. Smith');
+        };
+
+        // Patient Communication Handlers
+        const sendMessage = () => {
+            const chatInput = document.getElementById('chat-input');
+            const chatMessages = document.getElementById('chat-messages');
+
+            if (chatInput.value.trim() === '') {
+                alert('Please enter a message!');
+                return;
+            }
+
+            const newMessage = document.createElement('p');
+            newMessage.innerHTML = `<b>You:</b> ${chatInput.value}`;
+            chatMessages.appendChild(newMessage);
+
+            chatInput.value = '';
+        };
+
+        // Prescription Handlers
+        const downloadPrescription = () => {
+            alert('Downloading Prescription: Blood Pressure Medication');
+        };
+
+        // Billing & Payments Handlers
+        const viewPaymentHistory = () => {
+            alert('Viewing payment history...');
+        };
+
+        // Settings & Privacy Handlers
+        const editProfile = () => {
+            alert('Navigating to Edit Profile...');
+        };
+
+        const changePassword = () => {
+            alert('Navigating to Change Password...');
+        };
+
+        const manageNotifications = () => {
+            alert('Navigating to Manage Notification Preferences...');
+        };
+
+        const privacySettings = () => {
+            alert('Navigating to Privacy Settings...');
+        };
+    </script>
+</body>
+</html>

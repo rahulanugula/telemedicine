@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" 
+        integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous" />
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" 
+        integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" 
+        integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" 
+        integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous"></script>
+    <script src="https://kit.fontawesome.com/ac42c3b1f7.js" crossorigin="anonymous"></script>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telemedicine Login Page</title>
+
+    <style>
+        /* Floating Chatbot Button */
+        .chatbot-link {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #00796B;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .chatbot-link:hover {
+            background-color: #004D40;
+            text-decoration: none;
+            color: #ffffff;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="bg-dark text-white py-3">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center">
+                <img class="img-fluid" src="https://img.freepik.com/free-vector/hand-drawn-heart-healthcare-logo_23-2150628101.jpg?t=st=1733470344~exp=1733473944~hmac=44ae2905317f1a298a9d977f003e07e51049a56192a40bc9f2aade6d2aa45f42&w=740" 
+                     alt="TechnoMedica" style="height: 50px; margin-right: 10px;" />
+                <h1 class="h3 mb-0">Med-Connect</h1>
+            </div>
+            <a href="signup.html" class="btn btn-primary">SIGN UP</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container py-5">
+        <!-- Login Section -->
+        <div class="text-center">
+            <h2 class="mb-4 title">Login Page</h2>
+            <div class="d-flex flex-column align-items-center">
+                <a href="doctors.html" class="btn btn-info btn-lg mb-4 w-100">DOCTOR'S LOGIN</a>
+                <a href="pl.html" class="btn btn-info btn-lg mb-4 w-100">PATIENT'S LOGIN</a>
+                <a href="il.html" class="btn btn-info btn-lg w-100">INSURANCE LOGIN</a><br>
+                <a href="aa.html" class="btn btn-info btn-lg w-100">ASHA and Admin Dashboard</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Floating Chatbot Button -->
+    <a href="chatbot.html" class="chatbot-link">
+        <i class="fas fa-comment-dots"></i> MedConnect
+    </a>
+</body>
+</html>
